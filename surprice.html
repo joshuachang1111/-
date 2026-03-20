@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生日快樂，王丹妤 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@300;400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ee;
+    --blush: #e8c4b8;
+    --rose: #c97b6e;
+    --deep-rose: #8b4a42;
+    --gold: #c9a96e;
+    --gold-light: #f0d9a8;
+    --charcoal: #2c2420;
+    --warm-white: #fefaf6;
+    --sage: #8a9e8c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+  body { font-family: 'Noto Serif TC', serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: center; gap: 2rem; padding: 1.2rem;
+    background: rgba(253,246,238,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.3);
+  }
+  nav a { font-family: 'Noto Serif TC', serif; font-size: 0.78rem; letter-spacing: 0.15em; color: var(--deep-rose); text-decoration: none; text-transform: uppercase; transition: color 0.3s; }
+  nav a:hover { color: var(--gold); }
+
+  section { min-height: 100vh; scroll-snap-align: start; position: relative; overflow: hidden; }
+
+  #home { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--cream); padding: 6rem 2rem 4rem; }
+  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+  .hero-bg::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(232,196,184,0.35) 0%, transparent 70%); top: -150px; right: -150px; }
+  .hero-bg::after { content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(201,169,110,0.2) 0%, transparent 70%); bottom: -100px; left: -100px; }
+
+  .age-badge { font-family: 'Playfair Display', serif; font-size: 0.75rem; letter-spacing: 0.35em; color: var(--gold); text-transform: uppercase; border: 1px solid var(--gold-light); padding: 0.4rem 1.4rem; border-radius: 50px; margin-bottom: 2.5rem; animation: fadeDown 1s ease both; }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 9vw, 7rem); font-weight: 700; line-height: 1.05; text-align: center; color: var(--charcoal); animation: fadeUp 1s ease 0.2s both; }
+  .hero-name span { color: var(--rose); font-style: italic; }
+  .hero-subtitle { font-family: 'Dancing Script', cursive; font-size: clamp(1.4rem, 3vw, 2rem); color: var(--sage); margin-top: 1rem; animation: fadeUp 1s ease 0.4s both; }
+
+  .hero-nicknames { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; justify-content: center; animation: fadeUp 1s ease 0.6s both; }
+  .nickname-btn {
+    font-family: 'Noto Serif TC', serif; font-size: 0.8rem; letter-spacing: 0.1em;
+    padding: 0.5rem 1.4rem; border-radius: 50px; background: var(--gold-light);
+    color: var(--deep-rose); border: 1px solid transparent; cursor: pointer;
+    transition: all 0.25s ease; position: relative; overflow: hidden;
+  }
+  .nickname-btn:hover { background: var(--blush); border-color: var(--rose); color: var(--deep-rose); box-shadow: 0 4px 16px rgba(201,123,110,0.25); transform: translateY(-2px); }
+
+  .hero-divider { width: 80px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 2.5rem auto; animation: fadeIn 1s ease 0.8s both; }
+  .hero-message { font-size: 1rem; line-height: 2; text-align: center; max-width: 480px; color: #6b5047; animation: fadeUp 1s ease 1s both; }
+  .scroll-hint { margin-top: 4rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; animation: fadeIn 1.5s ease 1.5s both; }
+  .scroll-hint span { font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+  .scroll-arrow { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 1.8s ease-in-out infinite; }
+
+  #photos { background: var(--charcoal); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8rem 2rem 4rem; gap: 3rem; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); text-align: center; }
+  .section-title-dark { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); color: var(--warm-white); text-align: center; line-height: 1.2; }
+  .section-title-dark em { color: var(--blush); font-style: italic; }
+
+  .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 900px; width: 100%; }
+  .photo-item { position: relative; overflow: hidden; border-radius: 4px; background: #3a2f2a; cursor: pointer; transition: transform 0.4s ease; }
+  .photo-item:hover { transform: scale(1.02); z-index: 2; }
+  .photo-item.tall { grid-row: span 2; }
+  .photo-item.wide { grid-column: span 2; }
+  .photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 160px; }
+  .photo-item.tall img { min-height: 320px; }
+  .photo-item.wide img { min-height: 180px; }
+  .photo-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(44,36,32,0.8) 0%, transparent 50%); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 1.2rem; }
+  .photo-item:hover .photo-overlay { opacity: 1; }
+  .photo-overlay-text { font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: var(--gold-light); }
+
+  #wishes { background: var(--warm-white); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8rem 2rem 4rem; gap: 3rem; }
+  .section-title-light { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); color: var(--charcoal); text-align: center; line-height: 1.2; }
+  .section-title-light em { color: var(--rose); font-style: italic; }
+  .wishes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; max-width: 900px; width: 100%; }
+  .wish-card { background: var(--cream); border: 1px solid var(--gold-light); border-radius: 8px; padding: 1.8rem 1.5rem; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+  .wish-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: linear-gradient(to bottom, var(--gold), var(--rose)); }
+  .wish-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(140,74,66,0.12); border-color: var(--blush); }
+  .wish-sender { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--deep-rose); margin-bottom: 0.6rem; }
+  .wish-preview { font-size: 0.82rem; color: #9a7060; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .wish-open-hint { font-size: 0.68rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; margin-top: 1rem; opacity: 0.7; }
+
+  #letter { background: linear-gradient(160deg, #2c2420 0%, #3d2c27 50%, #2c2420 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8rem 2rem 4rem; gap: 2rem; position: relative; }
+  #letter::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(201,169,110,0.15) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
+  .letter-paper { background: var(--warm-white); max-width: 600px; width: 100%; border-radius: 4px; padding: 4rem 3.5rem; position: relative; box-shadow: 0 30px 80px rgba(0,0,0,0.4); border: 1px solid var(--gold-light); }
+  .letter-paper::before { content: ''; position: absolute; top: 0; right: 0; width: 0; height: 0; border-style: solid; border-width: 0 50px 50px 0; border-color: transparent var(--blush) transparent transparent; opacity: 0.6; }
+  .letter-date { font-size: 0.75rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; margin-bottom: 2rem; }
+  .letter-greeting { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--rose); margin-bottom: 1.5rem; line-height: 1.2; }
+  .letter-body { font-size: 0.95rem; line-height: 2.2; color: var(--charcoal); margin-bottom: 2rem; }
+  .letter-body p { margin-bottom: 1.2rem; }
+  .letter-signature { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--deep-rose); text-align: right; margin-top: 1rem; }
+  .letter-hearts { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; }
+  .heart { font-size: 1.2rem; animation: heartBeat 1.5s ease-in-out infinite; }
+  .heart:nth-child(2) { animation-delay: 0.3s; }
+  .heart:nth-child(3) { animation-delay: 0.6s; }
+
+  /* MODALS */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(44,36,32,0.65); backdrop-filter: blur(10px); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal-box { background: var(--warm-white); border-radius: 12px; max-width: 500px; width: 100%; padding: 3rem 2.5rem; position: relative; transform: translateY(20px) scale(0.97); transition: transform 0.4s ease; border: 1px solid var(--gold-light); }
+  .modal-overlay.active .modal-box { transform: translateY(0) scale(1); }
+  .modal-deco { font-family: 'Dancing Script', cursive; font-size: 1.1rem; color: var(--gold); margin-bottom: 0.3rem; }
+  .modal-sender { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--deep-rose); margin-bottom: 1.5rem; }
+  .modal-divider { width: 50px; height: 1px; background: var(--gold); margin-bottom: 1.5rem; }
+  .modal-text { font-size: 0.95rem; line-height: 2; color: var(--charcoal); }
+  .modal-close { position: absolute; top: 1.5rem; right: 1.5rem; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--gold-light); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--rose); transition: all 0.2s; }
+  .modal-close:hover { background: var(--gold-light); color: var(--deep-rose); }
+
+  /* NICKNAME MODAL */
+  #nickname-modal .modal-box { max-width: 420px; padding: 1.8rem 1.5rem; text-align: center; background: var(--charcoal); border-color: rgba(201,169,110,0.3); }
+  #nickname-modal .modal-deco { color: var(--blush); }
+  #nickname-modal .modal-sender { color: var(--gold-light); font-size: 1.5rem; margin-bottom: 1rem; }
+  #nickname-modal .modal-close { color: var(--blush); border-color: rgba(201,169,110,0.3); }
+  #nickname-modal .modal-close:hover { background: rgba(201,169,110,0.2); color: var(--gold-light); }
+  .nickname-img-wrap { width: 100%; border-radius: 8px; overflow: hidden; background: #3a2f2a; margin-bottom: 0.8rem; }
+  .nickname-img-wrap img { width: 100%; height: auto; display: block; max-height: 65vh; object-fit: contain; }
+  .nickname-nav { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin-top: 0.8rem; }
+  .nickname-nav-btn { background: transparent; border: 1px solid rgba(201,169,110,0.4); color: var(--gold); width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+  .nickname-nav-btn:hover { background: rgba(201,169,110,0.15); border-color: var(--gold); }
+  .nickname-nav-btn:disabled { opacity: 0.25; cursor: default; }
+  .nickname-count { font-size: 0.75rem; letter-spacing: 0.15em; color: rgba(253,246,238,0.45); }
+
+  .petal { position: fixed; pointer-events: none; z-index: 50; font-size: 1rem; opacity: 0; animation: petalFall linear infinite; }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scrollPulse { 0%,100% { opacity: 0.3; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.2); } }
+  @keyframes heartBeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+  @keyframes petalFall { 0% { opacity: 0; transform: translateX(0) rotate(0deg); } 10% { opacity: 0.7; } 90% { opacity: 0.4; } 100% { opacity: 0; transform: translateX(80px) rotate(360deg) translateY(100vh); } }
+
+  @media (max-width: 600px) {
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .photo-item.wide { grid-column: span 2; }
+    .letter-paper { padding: 2.5rem 1.8rem; }
+    nav { gap: 1rem; }
+    nav a { font-size: 0.68rem; letter-spacing: 0.08em; }
+  }
+</style>
+</head>
+<body>
+
+<div id="petals"></div>
+
+<nav>
+  <a href="#home">首頁</a>
+  <a href="#photos">回憶相冊</a>
+  <a href="#wishes">朋友祝福</a>
+  <a href="#letter">給妳的信</a>
+</nav>
+
+<!-- PAGE 1 -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="age-badge">Birthday · 2026.03.24</div>
+  <h1 class="hero-name"><span>王丹妤</span></h1>
+  <p class="hero-subtitle">Happy Birthday, my love 🌸</p>
+
+  <div class="hero-nicknames">
+    <!-- 每個暱稱對應的 naught 圖片編號陣列，自行調整 -->
+    <button class="nickname-btn" onclick="openNicknameGallery('王丹丹', [1,2])">王丹丹</button>
+    <button class="nickname-btn" onclick="openNicknameGallery('王小魯', [3,4])">王小魯</button>
+    <button class="nickname-btn" onclick="openNicknameGallery('王小子', [5,6])">王小子</button>
+  </div>
+
+  <div class="hero-divider"></div>
+  <p class="hero-message">
+    二十一歲，雖然你依舊是小調皮。<br>
+    但一直以來你也是我最可愛的助手，<br>
+    祝你每一天可以快快樂樂的長大。
+  </p>
+  <div class="scroll-hint">
+    <span>向下滾動</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="photos">
+  <p class="section-label">Our Memories Together</p>
+  <h2 class="section-title-dark">我們的<em>故事</em></h2>
+
+  <div class="photo-grid">
+    <div class="photo-item tall">
+      <img src="pic1.jpg" alt="我們的回憶">
+      <div class="photo-overlay"><span class="photo-overlay-text">第一次一起出企玩</span></div>
+    </div>
+    <div class="photo-item">
+      <img src="pic2.jpg" alt="珍貴時刻">
+      <div class="photo-overlay"><span class="photo-overlay-text">可愛魯可愛童</span></div>
+    </div>
+    <div class="photo-item">
+      <img src="pic3.jpg" alt="珍貴時刻">
+      <div class="photo-overlay"><span class="photo-overlay-text">一起幫我慶生</span></div>
+    </div>
+    <div class="photo-item wide">
+      <img src="pic4.jpg" alt="我們最喜歡的地方">
+      <div class="photo-overlay"><span class="photo-overlay-text">一起躺在最浪漫的草地</span></div>
+    </div>
+    <div class="photo-item">
+      <img src="pic5.jpg" alt="開心的瞬間">
+      <div class="photo-overlay"><span class="photo-overlay-text">等了好久好久的鏡子</span></div>
+    </div>
+    <div class="photo-item">
+      <img src="pic6.jpg" alt="幸福時刻">
+      <div class="photo-overlay"><span class="photo-overlay-text">去年你生日！</span></div>
+    </div>
+    <div class="photo-item">
+      <img src="pic7.jpg" alt="特別的一天">
+      <div class="photo-overlay"><span class="photo-overlay-text">平凡但可愛的瞬間</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="wishes">
+  <p class="section-label">Birthday Wishes</p>
+  <h2 class="section-title-light">朋友們的<em>祝福</em></h2>
+  <div class="wishes-grid">
+    <div class="wish-card" onclick="openWish('蕭雅之', '恭喜妳21歲啦！！好快喔我們也差不多認識兩年了欸ww 很感謝妳總是會為我加油打氣 然後聽我抱怨各種生活上的事情ㅋㅋ 未來要一直開開心心 有空要常找我一起吃飯 跟章童要順順利利！生日快樂 Happy birthday 생일 축하해요 誕生日おめでとう！🎂 最愛妳了😘')">
+      <div class="wish-sender">蕭雅之</div>
+      <div class="wish-preview">To王丹丹！恭喜妳21歲啦！！好快喔我們也差不多認識兩年了欸ww...</div>
+      <div class="wish-open-hint">點擊閱讀祝福 →</div>
+    </div>
+    <div class="wish-card" onclick="openWish('陳宥辰', 'Yo 恭喜妳又老了一歲，雖然妳大概率也在為未來擔憂，但妳肯定喔虧的啦！要是真的不行就去行銷或當英文老師（？畢竟妳可是 XX腿長氣質破表 是啥忘記了啦。屁話不說 很高興能跟妳當呵冰友 生日快樂（狂喜🥳 ㊗️畢業找得到工作 ㊗️當卷姐 ㊗️跟男友99')">
+      <div class="wish-sender">陳宥辰</div>
+      <div class="wish-preview">Yo恭喜你又老了一歲，雖然妳大概率也在為未來擔憂…</div>
+      <div class="wish-open-hint">點擊閱讀祝福 →</div>
+    </div>
+    <div class="wish-card" onclick="openWish('王馨慧', '姊姊生日快樂！認識你真的是我加進系學會最大的收穫 我跟直屬都沒這麼好有時候還很尷尬哈 但每次都可以跟你聊好久 好喜歡我們一直嘰嘰喳喳 分享生活的點滴 還有超可愛貼圖大戰 謝謝你上學期幫了我那麼多 謝謝你接住我 20歲的梅果有你在很幸福 也願21歲的小丹天天開心 一切順利 所願皆所得 愛你><')">
+      <div class="wish-sender">王馨慧</div>
+      <div class="wish-preview">姊姊生日快樂！認識你真的是我加進系學會最大的收穫…</div>
+      <div class="wish-open-hint">點擊閱讀祝福 →</div>
+    </div>
+    <div class="wish-card" onclick="openWish('土豆🥔', '王小丹生日快樂♪(*^^)b  你是我大學各種意義上來說的第一個認識的朋友，非常感謝你當初願意主動找我說話，甚至第一週就一起回桃園了非常榮幸笑死，時間猝不及防就大三了！好快！希望你可以健康平安開心順利的過完大學生活，因為你是很棒的人肯定值得很多幸福的，喜歡你呦><哎呦話越講越噁心了受不了，反正大概大概就是這樣，要吃飽睡好天天都開心！')">
+      <div class="wish-sender">土豆🥔</div>
+      <div class="wish-preview">王小丹生日快樂♪(*^^)b  你是我大學各種意義上來說的第一個認識的朋友…</div>
+      <div class="wish-open-hint">點擊閱讀祝福 →</div>
+    </div>
+    <div class="wish-card" onclick="openWish('Angel', '親愛的丹丹，21歲生日大快樂。妳一直是阿琪驕傲的存在。開心感動地看著小丹丹的成長，愈見美麗和耀眼。未來的路上，勇敢做自己，琪永遠支持妳。謝謝體貼的童陪著妳，讓我很放心。不過提醒一下，琪還是最愛妳的，這點不能被取代喔！還有，要記得多吃一點！祝妳快樂勇敢幸福閃亮每一天！愛妳喔!')">
+      <div class="wish-sender">Angel</div>
+      <div class="wish-preview">親愛的丹丹，21歲生日大快樂。妳一直是阿琪驕傲的存在…</div>
+      <div class="wish-open-hint">點擊閱讀祝福 →</div>
+    </div>
+    <div class="wish-card" onclick="openWish('材料戴', '其實我跟你根本不熟，但我真的很羨慕你，長得漂亮就算了，更討厭的是有一個這麼頂的男朋友，看在壽星的面子上我就不計較你把我寶貝搶走了，生日快樂，恨丹丹（我是被逼的）')">
+      <div class="wish-sender">材料戴</div>
+      <div class="wish-preview">但我真的很羨慕你，長得漂亮就算了，更討厭的是…</div>
+      <div class="wish-open-hint">點擊閱讀祝福 →</div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section id="letter">
+  <p class="section-label" style="color: var(--blush);">A Letter For You</p>
+  <div class="letter-paper">
+    <div class="letter-date">2026年 · 妳的21歲生日</div>
+    <div class="letter-greeting">親愛的小小魯：</div>
+    <div class="letter-body">
+      <p>今天是妳二十一歲的生日。時間真的好快，已經是陪你一起度過的第二個生日了。</p>
+      <p>其實要幫你過第二個生日前我就在想，感覺這種感覺真的很特別，感覺前一個生日才剛過完，又馬上在籌備你下一個生日了。但也真的感受到時間的流逝與你在我心中的重量是越來越沉的。</p>
+      <p>這一年來我家阿魯真的變很多，變得更體貼、更願意與我表達他的想法，也越來越會欣賞自己是個很漂亮的小子。也謝謝你包容我的無敵J，還有我時不時的濫情話，希望你是覺得在享受而不是在忍受啦!</p>
+      <p>二十一歲的魯，雖然可能還是對未來有點迷茫，雖然可能還是有點害怕長大，但你在害怕之餘，希望你可以想到你還有個很愛你的人會陪在你身旁，雖然他也會跌倒，也會因為一點點小事跟你發脾氣，但他也會全心全力的陪伴在你身旁。</p>
+      <p>祝福你接下來這學期都可以身體健康，然後有體力也有專注力來面對之後未知的挑戰！我會陪你牽著手一起走下去的。</p>
+      <p>生日快樂，我的王小子，同時也是我的老大。🌸</p>
+    </div>
+    <div class="letter-signature">小童寶</div>
+    <div class="letter-hearts">
+      <span class="heart">🌸</span>
+      <span class="heart">💛</span>
+      <span class="heart">🌸</span>
+    </div>
+  </div>
+</section>
+
+<!-- WISH MODAL -->
+<div class="modal-overlay" id="wish-modal" onclick="closeWishOnOverlay(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeWish()">✕</button>
+    <div class="modal-deco">Birthday Wish</div>
+    <div class="modal-sender" id="modal-sender"></div>
+    <div class="modal-divider"></div>
+    <div class="modal-text" id="modal-text"></div>
+  </div>
+</div>
+
+<!-- NICKNAME IMAGE MODAL -->
+<div class="modal-overlay" id="nickname-modal" onclick="closeNicknameOnOverlay(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeNickname()">✕</button>
+    <div class="modal-deco">也叫做</div>
+    <div class="modal-sender" id="nn-title"></div>
+    <div class="nickname-img-wrap">
+      <img id="nn-img" src="" alt="">
+    </div>
+    <div class="nickname-nav">
+      <button class="nickname-nav-btn" id="nn-prev" onclick="nnStep(-1)">&#8249;</button>
+      <span class="nickname-count" id="nn-count"></span>
+      <button class="nickname-nav-btn" id="nn-next" onclick="nnStep(1)">&#8250;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // WISH MODAL
+  function openWish(sender, text) {
+    document.getElementById('modal-sender').textContent = sender;
+    document.getElementById('modal-text').textContent = text;
+    document.getElementById('wish-modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeWish() {
+    document.getElementById('wish-modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function closeWishOnOverlay(e) {
+    if (e.target === document.getElementById('wish-modal')) closeWish();
+  }
+
+  // NICKNAME IMAGE MODAL
+  let nnImages = [], nnIndex = 0;
+  function openNicknameGallery(name, nums) {
+    nnImages = nums.map(n => 'naught' + n + '.jpg');
+    nnIndex = 0;
+    document.getElementById('nn-title').textContent = name;
+    renderNn();
+    document.getElementById('nickname-modal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function renderNn() {
+    document.getElementById('nn-img').src = nnImages[nnIndex];
+    document.getElementById('nn-count').textContent = (nnIndex + 1) + ' / ' + nnImages.length;
+    document.getElementById('nn-prev').disabled = nnIndex === 0;
+    document.getElementById('nn-next').disabled = nnIndex === nnImages.length - 1;
+  }
+  function nnStep(dir) {
+    nnIndex = Math.max(0, Math.min(nnImages.length - 1, nnIndex + dir));
+    renderNn();
+  }
+  function closeNickname() {
+    document.getElementById('nickname-modal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function closeNicknameOnOverlay(e) {
+    if (e.target === document.getElementById('nickname-modal')) closeNickname();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeWish(); closeNickname(); }
+    if (e.key === 'ArrowLeft') nnStep(-1);
+    if (e.key === 'ArrowRight') nnStep(1);
+  });
+
+  // PETALS
+  const petalsContainer = document.getElementById('petals');
+  const petalChars = ['🌸','✿','🌺','❀','✾'];
+  function createPetal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalChars[Math.floor(Math.random() * petalChars.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.top = '-50px';
+    const dur = 8 + Math.random() * 10;
+    p.style.animationDuration = dur + 's';
+    p.style.animationDelay = Math.random() * 5 + 's';
+    p.style.fontSize = (0.6 + Math.random() * 0.8) + 'rem';
+    petalsContainer.appendChild(p);
+    setTimeout(() => p.remove(), (dur + 5) * 1000);
+  }
+  setInterval(createPetal, 1200);
+  for (let i = 0; i < 5; i++) setTimeout(createPetal, i * 400);
+</script>
+</body>
+</html>
